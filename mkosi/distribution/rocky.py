@@ -21,6 +21,22 @@ class Installer(centos.Installer, distribution=Distribution.rocky):
                 f"https://download.rockylinux.org/pub/rocky/RPM-GPG-KEY-Rocky-{major}",
             ),
         )
+ 
+    @classmethod
+    def repositories(cls, context: Context) -> Iterable[RpmRepository]:
+        gpgurls = cls.gpgurls(context)
+
+        if context.config.local_mirror:
+            yield from cls.repository_variants(context, gpgurls, "AppStream")
+            return
+
+        yield from cls.repository_variants(context, gpgurls, "BaseOS")
+        yield from cls.repository_variants(context, gpgurls, "AppStream")
+        if not context.config.snapshot:
+            yield from cls.repository_variants(context, gpgurls, "extras")
+
+        yield from cls.epel_repositories(context)
+        yield from cls.sig_repositories(context)
 
     @classmethod
     def repository_variants(

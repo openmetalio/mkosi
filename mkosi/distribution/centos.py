@@ -67,8 +67,8 @@ class Installer(DistributionInstaller, distribution=Distribution.centos):
 
     @classmethod
     def setup(cls, context: Context) -> None:
-        if GenericVersion(context.config.release) <= 8:
-            die(f"{cls.pretty_name()} Stream 8 or earlier variants are not supported")
+        #if GenericVersion(context.config.release) <= 8:
+        #    die(f"{cls.pretty_name()} Stream 8 or earlier variants are not supported")
 
         setup_rpm(context, dbpath=cls.dbpath(context))
 
